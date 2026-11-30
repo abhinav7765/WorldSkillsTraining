@@ -1,0 +1,202 @@
+
+
+Belle Croissant Lyonnais - Customer API Design
+
+API Base URL:
+/api/v1/customers
+
+
+
+1. GET CUSTOMER DETAILS
+
+
+Purpose:
+Used to get all customers or a single customer information.
+
+Endpoint:
+GET /api/v1/customers
+
+Optional Parameters:
+
+| Parameter | Type    | Description |
+| id        | integer | returns one customer if id is given |
+| page      | integer | page number for pagination |
+| limit     | integer | number of customer per page |
+
+
+Validation:
+- id must be integer
+- page minimum value is 1
+- limit maximum should not go above 100
+
+Example Request:
+GET /api/v1/customers?id=1
+
+Response Example (200 OK):
+
+[
+  {
+    "CustomerID": 1,
+    "FirstName": "John",
+    "LastName": "Doe",
+    "Email": "john@example.com",
+    "Phone": "+33123456789",
+    "LoyaltyPoints": 100,
+    "RegistrationDate": "2023-01-15"
+  }
+]
+
+
+If no id is provided then all customers are returned.
+
+
+
+2. CREATE NEW CUSTOMER
+
+
+Purpose:
+Creates a new customer in the bakery system.
+
+Endpoint:
+POST /api/v1/customers
+
+
+Body Parameters:
+
+| Parameter         | Type    | Required | Validation |
+
+| FirstName        | string  | Yes      | max 50 chars |
+| LastName         | string  | Yes      | max 50 chars |
+| Email            | string  | Yes      | must be unique |
+| Phone            | string  | No       | max 20 chars |
+| LoyaltyPoints    | integer | No       | cannot be negative |
+| RegistrationDate | date    | Yes      | YYYY-MM-DD format |
+
+Example JSON Body:
+
+{
+  "FirstName": "Jane",
+  "LastName": "Carter",
+  "Email": "jane@example.com",
+  "Phone": "5687545645",
+  "LoyaltyPoints": 150,
+  "RegistrationDate": "2026-02-20"
+}
+
+
+Success Response (201 Created):
+
+{
+  "message": "Customer created succesfully",
+  "CustomerID": 2
+}
+
+
+
+3. UPDATE CUSTOMER
+
+
+Purpose:
+Updates customer details if customer already exist.
+
+Endpoint:
+PUT /api/v1/customers
+
+Required Parameter:
+- id (integer)
+
+Example:
+PUT /api/v1/customers?id=2
+
+
+Body Parameters:
+Same as POST request.
+
+Response Example:
+
+{
+  "message": "Customer updated succesfully"
+}
+
+
+4. DELETE CUSTOMER
+
+
+Purpose:
+Deletes a customer from system.
+
+Endpoint:
+DELETE /api/v1/customers
+
+Required Parameter:
+- id (integer)
+
+Example:
+DELETE /api/v1/customers?id=2
+
+
+Success Response:
+
+{
+  "message": "Customer deleted successfully"
+}
+
+
+
+5. ERROR HANDLING
+
+
+400 Bad Request
+- Invalid input
+- Wrong data type
+- missing required fields
+
+Example:
+{
+  "error": "Invalid request data"
+}
+
+
+404 Not Found
+
+{
+  "error": "Customer not found"
+}
+
+
+409 Conflict
+
+{
+  "error": "Email already exists"
+}
+
+
+500 Internal Server Error
+
+{
+  "error": "Unexpected server error occured"
+}
+
+
+
+6. SECURITY AND OTHER NOTES
+
+
+- HTTPS should be used for security reason
+- API should have authentication and authorization
+- Input validation should be implemented for all fields
+- CORS policy can be used to limit access
+- API versioning is added for future updates
+- Pagination is supported for large number of customers
+
+Example versioned endpoint:
+/api/v1/customers
+
+
+REST Methods Used:
+GET    -> retrieve customer
+POST   -> create customer
+PUT    -> update customer
+DELETE -> remove customer
+
+

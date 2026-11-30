@@ -1,0 +1,27 @@
+# .NET build and IDE output
+**/bin/
+**/obj/
+.vs/
+*.suo
+*.user
+
+# Android and Gradle output
+.gradle/
+**/build/
+local.properties
+.externalNativeBuild/
+.cxx/
+
+# IDE and OS files
+.idea/
+*.iml
+.DS_Store
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/*.pubxml.user
+*.pfx
+*.publishsettings

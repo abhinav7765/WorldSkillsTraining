@@ -1,0 +1,39 @@
+CustomizationType,CustomizationOption,AdditionalCost,PrerequisiteOption,MaxQuantity,ApplicableCategories
+Flavor,Raspberry,0.5,,,Viennoiserie
+Flavor,Chocolate,0.5,,,Viennoiserie
+Flavor,Lemon,0.5,,,Viennoiserie
+Box,6 Viennoiseries,1.5,,,Viennoiserie
+Box,12 Viennoiseries,2.5,,,Viennoiserie
+Topping,Sprinkles,0.5,Glaze,3.0,Pastry
+Topping,Nuts,0.75,Glaze,2.0,Pastry
+Topping,Fresh Fruit,1.0,,1.0,Pastry
+Filling,Chocolate Ganache,1.0,,,Pastry
+Filling,Vanilla Custard,0.75,,,"Pastry, Bread"
+Filling,Coffee Cream,1.0,,,Pastry
+Message,Custom Message,2.0,,,Pastry
+Flour,Whole Wheat,0.0,,,"Pastry, Bread"
+Seeds/Grains,Sesame Seeds,0.25,,,Bread
+Seeds/Grains,Poppy Seeds,0.25,,,Bread
+Seeds/Grains,Sunflower Seeds,0.5,,,Bread
+Extra,Extra Loaf,2.5,,,"Pastry, Bread"
+Filling,Vanilla Custard,0.75,,,Pastry
+Filling,Coffee Cream,1.0,,,Pastry
+Message,Custom Message,2.0,,,Pastry
+Flour,Whole Wheat,0.0,,,Bread
+Seeds/Grains,Sesame Seeds,0.25,,,Bread
+Seeds/Grains,Poppy Seeds,0.25,,,Bread
+Seeds/Grains,Sunflower Seeds,0.5,,,Bread
+Extra,Extra Loaf,2.5,,,Bread
+Sliced,TRUE,-0.25,,,Bread
+Size,Medium,5.0,,,Tarte
+Size,Large,10.0,,,Tarte
+Frosting,Chocolate,0.0,,,Tarte
+Frosting,Vanilla,0.0,,,"Tarte, Pastry"
+Message,Custom Message,2.0,,,Tarte
+Glaze,Chocolate,0.5,,,Pastry
+Glaze,Vanilla,0.5,,,Pastry
+Glaze,Sugar Glaze,0.0,,,Pastry
+Topping,Sprinkles,0.5,Glaze,3.0,"Tarte, Pastry"
+Topping,Nuts,0.75,Glaze,2.0,"Tarte, Pastry"
+Topping,Fresh Fruit,1.0,,1.0,"Tarte, Pastry"
+Filling,Chocolate Ganache,1.0,,,Pastry

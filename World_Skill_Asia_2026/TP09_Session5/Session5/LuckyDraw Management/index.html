@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Draw Campaign Management - UI Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .ui-section {
+            background: white;
+            border: 1px solid #ccc;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .ui-title-bar {
+            background: linear-gradient(to bottom, #f0f0f0, #d8d8d8);
+            padding: 8px 12px;
+            border-bottom: 1px solid #999;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .ui-content {
+            padding: 20px;
+        }
+        
+        /* Main List View */
+        .toolbar {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: 1px solid #ababab;
+            background: linear-gradient(to bottom, #ffffff, #e5e5e5);
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to bottom, #f0f0f0, #d5d5d5);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to bottom, #5c9ccc, #4a7fa8);
+            color: white;
+            border-color: #3a6f8f;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            color: white;
+            border-color: #a02818;
+        }
+        
+        .data-grid {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+        
+        .data-grid th {
+            background: linear-gradient(to bottom, #f5f5f5, #e0e0e0);
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .data-grid td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            background: white;
+        }
+        
+        .data-grid tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+        
+        .data-grid tr:hover td {
+            background: #e8f4f8;
+        }
+        
+        .status-active {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .status-inactive {
+            color: #7f8c8d;
+        }
+        
+        /* Form View */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .form-section {
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #fafafa;
+        }
+        
+        .form-section-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #5c9ccc;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #aaa;
+            background: white;
+            font-size: 14px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #5c9ccc;
+            box-shadow: 0 0 3px rgba(92, 156, 204, 0.5);
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        /* Car Type Selection */
+        .car-list {
+            border: 1px solid #ccc;
+            background: white;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .car-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .car-item:last-child {
+            border-bottom: none;
+        }
+        
+        .car-item:hover {
+            background: #f5f9fc;
+        }
+        
+        .car-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .car-header input[type="checkbox"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .car-info {
+            flex: 1;
+        }
+        
+        .car-name {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 15px;
+        }
+        
+        .car-desc {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin: 3px 0;
+        }
+        
+        .car-price {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .equipment-list {
+            margin-left: 28px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 3px solid #5c9ccc;
+            font-size: 13px;
+        }
+        
+        .equipment-title {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .equipment-item {
+            padding: 3px 0;
+            color: #666;
+        }
+        
+        .equipment-item::before {
+            content: "• ";
+            color: #5c9ccc;
+        }
+        
+        .prize-config {
+            margin-left: 28px;
+            margin-top: 10px;
+            padding: 10px;
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 3px;
+        }
+        
+        .prize-config-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .prize-input-group {
+            flex: 1;
+        }
+        
+        .prize-input-group label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 3px;
+            color: #555;
+        }
+        
+        .prize-input-group input {
+            width: 100%;
+            padding: 4px 6px;
+            border: 1px solid #ccc;
+        }
+        
+        .form-buttons {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #1976d2;
+        }
+        
+        .note strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lucky Draw Campaign Management System - UI Reference</h1>
+        
+        <!-- Main List View -->
+        <div class="ui-section">
+            <div class="ui-title-bar">Lucky Draw Campaign Management - Main Window</div>
+            <div class="ui-content">
+                <div class="toolbar">
+                    <button class="btn btn-primary">Add New Campaign</button>
+                    <button class="btn">Edit Campaign</button>
+                    <button class="btn btn-danger">Delete Campaign</button>
+                </div>
+                
+                <table class="data-grid">
+                    <thead>
+                        <tr>
+                            <th style="width: 200px;">Campaign Name</th>
+                            <th style="width: 150px;">Amount Per Draw</th>
+                            <th style="width: 120px;">Start Date</th>
+                            <th style="width: 120px;">End Date</th>
+                            <th>Prize Car Types</th>
+                            <th style="width: 100px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Summer Lucky Draw 2024</td>
+                            <td>Every €50</td>
+                            <td>2024-06-01</td>
+                            <td>2024-08-31</td>
+                            <td>ZEV1 (5%), ZEVX (3%), ATS1 (2%)</td>
+                            <td class="status-active">Active</td>
+                        </tr>
+                        <tr>
+                            <td>Year-End Mega Draw</td>
+                            <td>Every €100</td>
+                            <td>2024-12-01</td>
+                            <td>2024-12-31</td>
+                            <td>ATSX (1%), ATS1 (4%)</td>
+                            <td class="status-active">Active</td>
+                        </tr>
+                        <tr>
+                            <td>Spring Special 2024</td>
+                            <td>Every €30</td>
+                            <td>2024-03-01</td>
+                            <td>2024-05-31</td>
+                            <td>ZEV1 (10%), ZEVX (5%)</td>
+                            <td class="status-inactive">Inactive</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Add/Edit Form View -->
+        <div class="ui-section">
+            <div class="ui-title-bar">Add/Edit Lucky Draw Campaign</div>
+            <div class="ui-content">
+                <div class="form-grid">
+                    <!-- Left Column: Basic Information -->
+                    <div class="form-section">
+                        <div class="form-section-title">Basic Information</div>
+                        
+                        <div class="form-group">
+                            <label for="campaignName">Campaign Name *</label>
+                            <input type="text" id="campaignName" class="form-control" placeholder="e.g., Summer Lucky Draw 2024">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="amountPerDraw">Amount Per Draw *</label>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span>Every €</span>
+                                <input type="number" id="amountPerDraw" class="form-control" value="50" min="1" style="width: 120px;">
+                                <span>= 1 Draw Chance</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="startDate">Start Date *</label>
+                            <input type="date" id="startDate" class="form-control" value="2024-06-01">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endDate">End Date *</label>
+                            <input type="date" id="endDate" class="form-control" value="2024-08-31">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span>Active Campaign</span>
+                            </label>
+                        </div>
+                        
+                        <div class="note">
+                            <strong>Important Note:</strong>
+                            The campaign period will be validated against other Lucky Draw campaigns only. It does NOT conflict with Promotion periods - they operate independently.
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Prize Car Selection -->
+                    <div class="form-section">
+                        <div class="form-section-title">Prize Car Types Selection *</div>
+                        
+                        <div class="car-list">
+                            <!-- Car Type 1 - Selected -->
+                            <div class="car-item">
+                                <div class="car-header">
+                                    <input type="checkbox" checked>
+                                    <div class="car-info">
+                                        <div class="car-name">ZEV1 - 4-Seater Classic Model</div>
+                                        <div class="car-desc">Code: ZEV1</div>
+                                        <div class="car-price">€30,000.00</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="equipment-list">
+                                    <div class="equipment-title">Available Equipment:</div>
+                                    <div class="equipment-item">Leather Seats (€3,000.00)</div>
+                                    <div class="equipment-item">Harman Kardon Audio System (€2,000.00)</div>
+                                    <div class="equipment-item">Panoramic Sunroof (€3,750.00)</div>
+                                    <div class="equipment-item">Adjustable Interior Lighting (€1,500.00)</div>
+                                    <div class="equipment-item">Autopilot Assist System (€3,750.00)</div>
+                                    <div class="equipment-item">360-Degree Surround View Camera System (€2,500.00)</div>
+                                </div>
+                                
+                                <div class="prize-config">
+                                    <div class="prize-config-row">
+                                        <div class="prize-input-group">
+                                            <label>Winning Probability (%):</label>
+                                            <input type="number" value="5.00" min="0" max="100" step="0.01">
+                                        </div>
+                                        <div class="prize-input-group">
+                                            <label>Quantity Limit (0 = Unlimited):</label>
+                                            <input type="number" value="10" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Car Type 2 - Selected -->
+                            <div class="car-item">
+                                <div class="car-header">
+                                    <input type="checkbox" checked>
+                                    <div class="car-info">
+                                        <div class="car-name">ZEVX - 7-Seater Classic Model</div>
+                                        <div class="car-desc">Code: ZEVX</div>
+                                        <div class="car-price">€42,000.00</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="equipment-list">
+                                    <div class="equipment-title">Available Equipment:</div>
+                                    <div class="equipment-item">Leather Seats (€3,000.00)</div>
+                                    <div class="equipment-item">Harman Kardon Audio System (€2,000.00)</div>
+                                    <div class="equipment-item">Panoramic Sunroof (€3,750.00)</div>
+                                    <div class="equipment-item">Adjustable Interior Lighting (€1,500.00)</div>
+                                    <div class="equipment-item">Autopilot Assist System (€3,750.00)</div>
+                                    <div class="equipment-item">360-Degree Surround View Camera System (€2,500.00)</div>
+                                </div>
+                                
+                                <div class="prize-config">
+                                    <div class="prize-config-row">
+                                        <div class="prize-input-group">
+                                            <label>Winning Probability (%):</label>
+                                            <input type="number" value="3.00" min="0" max="100" step="0.01">
+                                        </div>
+                                        <div class="prize-input-group">
+                                            <label>Quantity Limit (0 = Unlimited):</label>
+                                            <input type="number" value="5" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Car Type 3 - Not Selected -->
+                            <div class="car-item">
+                                <div class="car-header">
+                                    <input type="checkbox">
+                                    <div class="car-info">
+                                        <div class="car-name">ATS1 - 4-Seater Flagship Model</div>
+                                        <div class="car-desc">Code: ATS1</div>
+                                        <div class="car-price">€55,000.00</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="equipment-list">
+                                    <div class="equipment-title">Available Equipment:</div>
+                                    <div class="equipment-item">Leather Seats (€3,000.00)</div>
+                                    <div class="equipment-item">Harman Kardon Audio System (€2,000.00)</div>
+                                    <div class="equipment-item">Panoramic Sunroof (€3,750.00)</div>
+                                    <div class="equipment-item">Adjustable Interior Lighting (€1,500.00)</div>
+                                    <div class="equipment-item">Autopilot Assist System (€3,750.00)</div>
+                                    <div class="equipment-item">360-Degree Surround View Camera System (€2,500.00)</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Car Type 4 - Not Selected -->
+                            <div class="car-item">
+                                <div class="car-header">
+                                    <input type="checkbox">
+                                    <div class="car-info">
+                                        <div class="car-name">ATSX - 7-Seater Flagship Model</div>
+                                        <div class="car-desc">Code: ATSX</div>
+                                        <div class="car-price">€64,500.00</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="equipment-list">
+                                    <div class="equipment-title">Available Equipment:</div>
+                                    <div class="equipment-item">Leather Seats (€3,000.00)</div>
+                                    <div class="equipment-item">Harman Kardon Audio System (€2,000.00)</div>
+                                    <div class="equipment-item">Panoramic Sunroof (€3,750.00)</div>
+                                    <div class="equipment-item">Adjustable Interior Lighting (€1,500.00)</div>
+                                    <div class="equipment-item">Autopilot Assist System (€3,750.00)</div>
+                                    <div class="equipment-item">360-Degree Surround View Camera System (€2,500.00)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Buttons -->
+                    <div class="form-buttons">
+                        <button class="btn btn-primary" style="padding: 10px 30px;">Save Campaign</button>
+                        <button class="btn" style="padding: 10px 30px;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+    </div>
+</body>
+</html>
